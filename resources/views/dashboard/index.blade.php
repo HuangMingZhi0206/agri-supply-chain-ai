@@ -255,6 +255,12 @@
             </div>
 
             <!-- Quick Links -->
+            <div class="mb-6">
+                <a href="{{ route('monitoring') }}" class="block bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 py-4 rounded-xl text-center font-bold text-lg transition shadow-lg mb-4">
+                    📊 Lihat Dashboard Monitoring Lengkap →
+                </a>
+            </div>
+
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
                 <a href="{{ route('farms.index') }}" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-4 py-3 rounded-lg text-center font-semibold text-sm transition">
                     🌾 Lahan

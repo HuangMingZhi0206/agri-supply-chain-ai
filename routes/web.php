@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FarmController;
+use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\Api\WeatherApiController;
 use Illuminate\Support\Facades\Route;
 
@@ -68,6 +69,21 @@ Route::middleware('auth')->group(function () {
     Route::get('/chatbot', function() {
         return view('chatbot.index');
     })->name('chatbot');
+    
+    // Monitoring Dashboard
+    Route::get('/monitoring', [MonitoringController::class, 'index'])->name('monitoring');
+    
+    // Harvest Input
+    Route::get('/harvest-input', [MonitoringController::class, 'harvestInput'])->name('harvest-input');
+    Route::post('/harvest-input', [MonitoringController::class, 'storeHarvestInput'])->name('harvest-input.store');
+    
+    // Water Input
+    Route::get('/water-input', [MonitoringController::class, 'waterInput'])->name('water-input');
+    Route::post('/water-input', [MonitoringController::class, 'storeWaterInput'])->name('water-input.store');
+    
+    // Fertilizer Input
+    Route::get('/fertilizer-input', [MonitoringController::class, 'fertilizerInput'])->name('fertilizer-input');
+    Route::post('/fertilizer-input', [MonitoringController::class, 'storeFertilizerInput'])->name('fertilizer-input.store');
 });
 
 require __DIR__.'/auth.php';
